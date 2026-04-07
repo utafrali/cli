@@ -150,6 +150,7 @@ lark-cli calendar +create \
 
 规则：
 - 需要会议室时，将选中的 `room_id` 写入 `--attendee-ids`
+- 展示会议室候选时，必须保留 CLI/API 返回的完整 `room_name` 原值；允许附加“推断说明”，但禁止用摘要名、楼层房号、容量/视频标签重组后的名称替换原值
 
 ## 用户展示建议
 
