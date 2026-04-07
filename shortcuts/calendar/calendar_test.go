@@ -1084,15 +1084,15 @@ func TestRoomFind_RejectsDangerousChars(t *testing.T) {
 	err := mountAndRun(t, CalendarRoomFind, []string{
 		"+room-find",
 		"--slot", "2026-03-27T14:00:00+08:00~2026-03-27T15:00:00+08:00",
-		"--query", "F2-02\x7f",
+		"--room-name", "F2-02\x7f",
 		"--as", "bot",
 	}, f, nil)
 
 	if err == nil {
 		t.Fatal("expected validation error for dangerous characters")
 	}
-	if !strings.Contains(err.Error(), "--query") {
-		t.Fatalf("expected dangerous char error for --query, got: %v", err)
+	if !strings.Contains(err.Error(), "--room-name") {
+		t.Fatalf("expected dangerous char error for --room-name, got: %v", err)
 	}
 }
 
@@ -1126,7 +1126,6 @@ func TestRoomFind_DryRun_IncludesStructuredLocationFields(t *testing.T) {
 		"--building", "学清嘉创大厦B座",
 		"--floor", "F2",
 		"--room-name", "木星",
-		"--query", "安静",
 		"--dry-run",
 		"--as", "bot",
 	}, f, stdout)
@@ -1135,7 +1134,7 @@ func TestRoomFind_DryRun_IncludesStructuredLocationFields(t *testing.T) {
 		t.Fatalf("unexpected error: %v", err)
 	}
 	out := stdout.String()
-	for _, want := range []string{`"city": "北京"`, `"building": "学清嘉创大厦B座"`, `"floor": "F2"`, `"room_name": "木星"`, `"query": "安静"`} {
+	for _, want := range []string{`"city": "北京"`, `"building": "学清嘉创大厦B座"`, `"floor": "F2"`, `"room_name": "木星"`} {
 		if !strings.Contains(out, want) {
 			t.Fatalf("dry-run should include %s, got: %s", want, out)
 		}
@@ -1165,7 +1164,6 @@ func TestRoomFind_RequestIncludesStructuredLocationFields(t *testing.T) {
 		"--building", "学清嘉创大厦B座",
 		"--floor", "F2",
 		"--room-name", "木星",
-		"--query", "安静",
 		"--as", "bot",
 	}, f, nil)
 
@@ -1182,7 +1180,6 @@ func TestRoomFind_RequestIncludesStructuredLocationFields(t *testing.T) {
 		"building":  "学清嘉创大厦B座",
 		"floor":     "F2",
 		"room_name": "木星",
-		"query":     "安静",
 	} {
 		if got[key] != want {
 			t.Fatalf("expected %s=%q, got %#v", key, want, got[key])

@@ -28,7 +28,6 @@ const (
 	flagBuilding    = "building"
 	flagFloor       = "floor"
 	flagRoomName    = "room-name"
-	flagQuery       = "query"
 	flagMinCapacity = "min-capacity"
 	flagMaxCapacity = "max-capacity"
 )
@@ -38,7 +37,6 @@ type roomFindRequest struct {
 	Building        string   `json:"building,omitempty"`
 	Floor           string   `json:"floor,omitempty"`
 	RoomName        string   `json:"room_name,omitempty"`
-	Query           string   `json:"query,omitempty"`
 	MinCapacity     int      `json:"min_capacity,omitempty"`
 	MaxCapacity     int      `json:"max_capacity,omitempty"`
 	EventStartTime  string   `json:"event_start_time,omitempty"`
@@ -202,7 +200,6 @@ func buildRoomFindBaseRequest(runtime *common.RuntimeContext) (*roomFindRequest,
 		Building:    strings.TrimSpace(runtime.Str(flagBuilding)),
 		Floor:       strings.TrimSpace(runtime.Str(flagFloor)),
 		RoomName:    strings.TrimSpace(runtime.Str(flagRoomName)),
-		Query:       strings.TrimSpace(runtime.Str(flagQuery)),
 		MinCapacity: runtime.Int(flagMinCapacity),
 		MaxCapacity: runtime.Int(flagMaxCapacity),
 		Timezone:    strings.TrimSpace(runtime.Str(flagTimezone)),
@@ -265,7 +262,6 @@ var CalendarRoomFind = common.Shortcut{
 		{Name: flagBuilding, Type: "string", Desc: "meeting room building constraint"},
 		{Name: flagFloor, Type: "string", Desc: "meeting room floor constraint (recommended canonical form such as F2)"},
 		{Name: flagRoomName, Type: "string", Desc: "meeting room name constraint"},
-		{Name: flagQuery, Type: "string", Desc: "meeting room weak-recall keywords for supplemental search only"},
 		{Name: flagMinCapacity, Type: "int", Desc: "minimum meeting room capacity"},
 		{Name: flagMaxCapacity, Type: "int", Desc: "maximum meeting room capacity"},
 		{Name: flagAttendees, Type: "string", Desc: "attendee IDs, comma-separated (supports user ou_, chat oc_)"},
@@ -296,7 +292,7 @@ var CalendarRoomFind = common.Shortcut{
 		if err := rejectCalendarAutoBotFallback(runtime); err != nil {
 			return err
 		}
-		for _, flag := range []string{flagCity, flagBuilding, flagFloor, flagRoomName, flagQuery, flagEventRrule, flagTimezone} {
+		for _, flag := range []string{flagCity, flagBuilding, flagFloor, flagRoomName, flagEventRrule, flagTimezone} {
 			if val := strings.TrimSpace(runtime.Str(flag)); val != "" {
 				if err := common.RejectDangerousChars("--"+flag, val); err != nil {
 					return output.ErrValidation(err.Error())
