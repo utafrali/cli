@@ -158,7 +158,7 @@ func TestResolveConfigFromMulti_MatchingKeychainRefPassesValidation(t *testing.T
 	// The error should come from keychain resolution, NOT from our mismatch check.
 	var cfgErr *ConfigError
 	if errors.As(err, &cfgErr) {
-		if cfgErr.Hint == "the appId and appSecret in config.json are out of sync" {
+		if cfgErr.Message == "appId and appSecret keychain key are out of sync" {
 			t.Fatal("error came from mismatch check, but keys should match")
 		}
 	}
