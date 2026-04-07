@@ -85,6 +85,7 @@ lark-cli calendar +freebusy --start "<start>" --end "<end>"
   - **如果说换个时间**：放弃当前时间，转入【模糊时间】流程，调用 `+suggestion` 推荐多个可用时间块
   - **如果继续选择这个时间**：直接让用户选择会议室（如需），然后调用 `calendar +create` 创建日程
 - 位置信息要优先拆到结构化字段：用户明确说了城市才提取 `--city`；`--building` 不要再重复携带城市前缀。
+- 参数归类顺序应为：`city/building/floor` > `floor + room-name` 复合表达 > `room-name`。像 `2L`、`3R`、`2F` 这类更像楼层或区域定位的短词，优先视为 `--floor`，不要默认当作 `--room-name`。像 `学清2层A区` 这种表达，通常拆为 `--building "学清"` 与 `--floor "F2-A区"`。
 - 会议室名要做轻量归一化：`木星会议室` -> `--room-name "木星"`；`会议室 02` / `02会议室` -> `--room-name "02"`。
 - 对 `F3-05` / `F5-07` / `3楼-08` 这类复合表达，若能稳定识别楼层与房号，应优先提取为 `--floor + --room-name`，不要把整段直接退化成 `--room-name`。
 
